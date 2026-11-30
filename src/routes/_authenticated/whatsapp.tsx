@@ -47,6 +47,7 @@ export const Route = createFileRoute("/_authenticated/whatsapp")({
 const providerLabel: Record<string, string> = {
   meta: "Meta WhatsApp Cloud",
   twilio: "Twilio",
+  textmebot: "TextMeBot",
   manual: "إدخال يدوي",
 };
 
@@ -169,7 +170,7 @@ function WhatsappPage() {
             <p className="text-muted-foreground">
               الإرسال الفعلي مفعّل عبر{" "}
               <Badge variant="secondary">
-                {providerInfo.data.provider === "meta" ? "Meta WhatsApp Cloud" : "Twilio"}
+                {providerLabel[providerInfo.data.provider ?? ""] ?? providerInfo.data.provider}
               </Badge>{" "}
               — التذكيرات والموافقات والرسائل تخرج للأرقام تلقائيًا.
             </p>
