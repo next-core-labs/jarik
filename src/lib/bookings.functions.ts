@@ -151,5 +151,34 @@ export const submitBooking = createServerFn({ method: "POST" })
       related_id: bookingId ?? unit.id,
     });
 
+    // الليالي والإجمالي كما احتسبتهما القاعدة — لا كما يحسبهما المتصفح — ليُقرآ في التنبيه.
+    const { data: created } = bookingId
+      ? await supabaseAdmin
+          .from("bookings")
+          .select("nights, total_amount")
+          .eq("id", bookingId)
+          .maybeSingle()
+      : { data: null };
+
+    // تنبيه واتساب فوري لرقم التشغيل. ينتظره الطلب ليصل «فورًا» كما طُلب، وله سقف انتظار
+    // ولا يرفع خطأ — الحجز قائم في القاعدة قبل هذا السطر، فلا يُفشله تعذّر التنبيه.
+    const { sendWhatsappAlert } = await import("@/lib/whatsapp-out.server");
+    await sendWhatsappAlert(
+      [
+        "🏠 *طلب حجز يومي جديد — جارك*",
+        `الضيف: ${data.fullName}`,
+        `الجوال: ${data.phone}`,
+        `الوحدة: ${place}`,
+        `الدخول: ${data.from} · الخروج: ${data.to}`,
+        created?.nights ? `الليالي: ${created.nights}` : null,
+        created?.total_amount != null ? `الإجمالي: ${created.total_amount} ر.س` : null,
+        data.guests != null ? `عدد الضيوف: ${data.guests}` : null,
+        data.notes ? `ملاحظات: ${data.notes}` : null,
+        "الحالة: بانتظار التأكيد",
+      ]
+        .filter(Boolean)
+        .join("\n"),
+    );
+
     return { ok: true as const, bookingId, linked: Boolean(guestUserId) };
   });

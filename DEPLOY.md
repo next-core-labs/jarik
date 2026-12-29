@@ -139,11 +139,27 @@ Cloudflare → **Workers & Pages → jarak → Settings → Variables and Secret
 | `EMAIL_FROM`                                                      | optional, default `"جارك" <noreply@jarak-ksa.com>`                                                                     |
 | `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`               | your existing WhatsApp Cloud API values                                                                                |
 | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_WHATSAPP_FROM` | if you use Twilio                                                                                                      |
+| `TEXTMEBOT_API_KEY`                                               | TextMeBot key (api.textmebot.com) — the simplest WhatsApp gateway; powers the instant booking alert (below)            |
+| `WHATSAPP_ALERT_PHONE`                                            | optional, default `966595001957` — the number the booking alert goes to                                                |
 | `EJAR_API_BASE_URL`, `EJAR_CLIENT_ID`, `EJAR_CLIENT_SECRET`       | if you use the Ejar integration                                                                                        |
 | `MOYASAR_SECRET_KEY`                                              | Moyasar `sk_live_…` (or `sk_test_…`) — the same account as usil. Unset ⇒ offices cannot pay to publish                 |
 | `MOYASAR_WEBHOOK_SECRET`                                          | the shared secret of Jarak's Moyasar webhook (below). Unset ⇒ every webhook is rejected                                |
 
 After adding secrets, deploy again (B2) so the Worker picks them up.
+
+**Instant WhatsApp alert on every booking.** When a guest submits a nightly booking, Jarak sends a
+WhatsApp message to the operations number with the guest, the unit, the dates, the nights and the
+total — on top of the in-app notification the office's staff already get. The sender is whichever
+WhatsApp provider is configured, tried in this order: Meta Cloud → Twilio → TextMeBot.
+
+For TextMeBot (the simplest of the three): get a key at <https://textmebot.com>, set
+`TEXTMEBOT_API_KEY`, then **link the sending number to the gateway once** by opening
+`https://api.textmebot.com/status.php?apikey=<your key>` and scanning the QR with WhatsApp on that
+number. Until that link exists the gateway answers `Error: Phone number is disconnected from the
+API`, and the alert is logged as failed in the Worker's logs — the booking itself still goes
+through, because the alert never blocks it. The alert ignores the per-office WhatsApp lock
+(`whatsapp_locked`): that lock protects an office's _customers_ from messages going out before the
+platform team enables the link, while this message goes to Jarak's own fixed number.
 
 **Paid publishing (Moyasar).** An office pays 50 SAR (VAT included) to publish a unit on the website
 for 30 days, on a Moyasar hosted invoice. In the Moyasar dashboard → **Webhooks**, add a second

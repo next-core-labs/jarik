@@ -30,6 +30,7 @@ import {
 import { PROPERTY_TYPE_GROUPS, type ListingPurpose } from "@/lib/property-types";
 import { parseAmount, parseSaudiMobile } from "@/lib/public-form";
 import { isStaffRole, useMyRoles } from "@/lib/use-role";
+import { useIsIosApp } from "@/lib/native";
 import { useTrackSiteVisit } from "@/lib/use-track-site-visit";
 import { tf } from "@/components/listing-detail/format";
 import { publicCount, publicNum } from "@/lib/format";
@@ -491,6 +492,7 @@ function RequestForm({ locale }: { locale: Locale }) {
     onError: (e: Error) => toast.error(userErrorMessage(e, t("rq_send_error"))),
   });
 
+  const iosApp = useIsIosApp();
   const paySerious = useMutation({
     mutationFn: async () => {
       if (!sentId) throw new Error(t("rq_serious_pay_error"));
@@ -516,7 +518,7 @@ function RequestForm({ locale }: { locale: Locale }) {
         </span>
         <p className="text-lg font-bold">{t("rq_sent_title")}</p>
         <p className="text-sm leading-relaxed text-muted-foreground">{t("rq_sent_body")}</p>
-        {sentId ? (
+        {sentId && !iosApp ? (
           <div className="mt-1.5 flex flex-col gap-2 border border-brass bg-brass/10 p-3.5">
             <p className="flex items-center gap-1.5 text-[15px] font-bold">
               <Star className="size-4 text-brass" aria-hidden />

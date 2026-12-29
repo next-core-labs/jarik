@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { userErrorMessage } from "@/lib/auth-errors";
 
 import { PageHeader } from "@/components/app-shell";
+import { DeleteAccountCard } from "@/components/delete-account-card";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -192,6 +193,11 @@ function RegisterOffice() {
             </p>
           </CardContent>
         </Card>
+      </div>
+
+      {/* An office account that has not registered its office yet has only this page. */}
+      <div className="mt-6">
+        <DeleteAccountCard kind="other" />
       </div>
     </>
   );

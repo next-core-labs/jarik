@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { openStorageFile } from "@/lib/open-file";
 import { PageHeader } from "@/components/app-shell";
+import { DeleteAccountCard } from "@/components/delete-account-card";
 import { OfficeIdentity } from "@/components/office-identity";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -456,6 +457,12 @@ function Portal() {
             ) : null}
           </CardContent>
         </Card>
+        {/* Staff delete theirs from «هوية المكتب»; an account with no role has only this page. */}
+        {isStaffRole(roles) ? null : (
+          <div className="mt-6">
+            <DeleteAccountCard kind="other" />
+          </div>
+        )}
       </>
     );
   }
@@ -1276,6 +1283,13 @@ function Portal() {
           ) : null}
         </>
       )}
+
+      {/* A technician has no settings page; owners and tenants delete theirs from their own. */}
+      {isTechnician && !isOwner && !isTenant && !isStaffRole(roles) ? (
+        <div className="mt-6">
+          <DeleteAccountCard kind="other" />
+        </div>
+      ) : null}
     </>
   );
 }

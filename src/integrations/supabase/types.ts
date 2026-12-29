@@ -1736,13 +1736,14 @@ export type Database = {
           commission_value: number;
           created_at: string;
           end_date: string | null;
+          former_owner_name: string | null;
           id: string;
           initiated_by: string;
           maintenance_cap: number | null;
           notice_period_days: number;
           office_note: string | null;
           org_id: string;
-          owner_id: string;
+          owner_id: string | null;
           owner_note: string | null;
           start_date: string;
           status: string;
@@ -1756,13 +1757,14 @@ export type Database = {
           commission_value: number;
           created_at?: string;
           end_date?: string | null;
+          former_owner_name?: string | null;
           id?: string;
           initiated_by?: string;
           maintenance_cap?: number | null;
           notice_period_days?: number;
           office_note?: string | null;
           org_id: string;
-          owner_id: string;
+          owner_id?: string | null;
           owner_note?: string | null;
           start_date: string;
           status?: string;
@@ -1776,13 +1778,14 @@ export type Database = {
           commission_value?: number;
           created_at?: string;
           end_date?: string | null;
+          former_owner_name?: string | null;
           id?: string;
           initiated_by?: string;
           maintenance_cap?: number | null;
           notice_period_days?: number;
           office_note?: string | null;
           org_id?: string;
-          owner_id?: string;
+          owner_id?: string | null;
           owner_note?: string | null;
           start_date?: string;
           status?: string;
@@ -4762,7 +4765,7 @@ export type Database = {
           is_active: boolean;
           office_name: string;
           org_id: string | null;
-          owner_id: string;
+          owner_id: string | null;
           phone: string;
           provider: string;
           updated_at: string;
@@ -4774,7 +4777,7 @@ export type Database = {
           is_active?: boolean;
           office_name: string;
           org_id?: string | null;
-          owner_id: string;
+          owner_id?: string | null;
           phone: string;
           provider?: string;
           updated_at?: string;
@@ -4786,7 +4789,7 @@ export type Database = {
           is_active?: boolean;
           office_name?: string;
           org_id?: string | null;
-          owner_id?: string;
+          owner_id?: string | null;
           phone?: string;
           provider?: string;
           updated_at?: string;
@@ -5550,6 +5553,7 @@ export type Database = {
       decay_vacant_unit_prices: { Args: never; Returns: number };
       decline_hq_invitation: { Args: { _id: string }; Returns: undefined };
       decline_invitation: { Args: { _id: string }; Returns: undefined };
+      delete_account: { Args: { _user: string }; Returns: Json };
       deed_number_in_use: {
         Args: {
           _deed: string;
