@@ -1,5 +1,6 @@
 // Inside the Android/iOS apps (capacitor.config.ts) the live site runs in a native WebView with the
 // Capacitor bridge injected. Plugins are imported lazily so the web and SSR bundles never load them.
+import { useSyncExternalStore } from "react";
 import { Capacitor } from "@capacitor/core";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -11,6 +12,22 @@ const NEXT_KEY = "jarak:native-oauth-next";
 
 export function isNativeApp(): boolean {
   return Capacitor.isNativePlatform();
+}
+
+/** The iPhone/iPad app only: false in Safari on the same phone, and false in the Android app. */
+export function isIosApp(): boolean {
+  return Capacitor.getPlatform() === "ios" && isNativeApp();
+}
+
+const neverChanges = () => () => {};
+
+/**
+ * Apple requires its own in-app purchase for digital extras (App Review Guideline 3.1.1), so the
+ * iOS app never offers our paid extras (a featured listing, a serious request). They stay on the
+ * web and in the Android app. The server render does not know the platform, hence the false snapshot.
+ */
+export function useIsIosApp(): boolean {
+  return useSyncExternalStore(neverChanges, isIosApp, () => false);
 }
 
 // Google refuses to sign in inside an embedded WebView, so the native apps run OAuth in the system

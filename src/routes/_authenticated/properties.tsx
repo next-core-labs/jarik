@@ -75,6 +75,7 @@ import {
   officeListingBlock,
 } from "@/lib/listing-fee";
 import { useMyRoles } from "@/lib/use-role";
+import { useIsIosApp } from "@/lib/native";
 import { myOrgId } from "@/lib/use-org-branding";
 import { useUnitManagement, type UnitManagement } from "@/lib/unit-management";
 
@@ -900,6 +901,7 @@ function UnitMarketStatus({
   const forSale = unit.listing_purpose === "sale";
   const hasPrice = Number((forSale ? unit.sale_price : unit.annual_rent) ?? 0) > 0;
   const featuredTo = featuredUntil(unit);
+  const iosApp = useIsIosApp();
   const startFeature = useServerFn(startFeaturePayment);
   const feature = useMutation({
     mutationFn: async () => await startFeature({ data: { unitId: unit.id } }),
@@ -957,7 +959,7 @@ function UnitMarketStatus({
             <Star className="size-3.5 fill-brass text-brass" />
             إعلان مميز حتى {shortDate(featuredTo.toISOString())}
           </p>
-        ) : (
+        ) : iosApp ? null : (
           <Button
             variant="outline"
             className="w-full"
