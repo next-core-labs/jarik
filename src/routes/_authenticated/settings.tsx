@@ -8,6 +8,7 @@ import { userErrorMessage } from "@/lib/auth-errors";
 import { supabase } from "@/integrations/supabase/client";
 import { PageHeader } from "@/components/app-shell";
 import { AccountProfileCard } from "@/components/account-profile-card";
+import { DeleteAccountCard } from "@/components/delete-account-card";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -330,6 +331,10 @@ function Settings() {
 
       {org.data?.id && canEdit ? <BankAccountCard orgId={org.data.id} /> : null}
       {org.data?.id ? <OfficePageCard orgId={org.data.id} canEdit={canEdit} /> : null}
+
+      <div className="mt-6">
+        <DeleteAccountCard kind="office" />
+      </div>
     </>
   );
 }

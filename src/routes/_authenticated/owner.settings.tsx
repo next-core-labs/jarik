@@ -8,6 +8,7 @@ import { userErrorMessage } from "@/lib/auth-errors";
 import { supabase } from "@/integrations/supabase/client";
 import { PageHeader } from "@/components/app-shell";
 import { AccountProfileCard } from "@/components/account-profile-card";
+import { DeleteAccountCard } from "@/components/delete-account-card";
 import { PasswordField } from "@/components/password-field";
 import { OfficeLinkRequest } from "@/components/office-link-request";
 import { OwnerAutoApproveCard } from "@/components/owner-auto-approve-card";
@@ -87,6 +88,8 @@ function OwnerSettings() {
         </Card>
 
         <OfficeLinkRequest kind="owner" />
+
+        <DeleteAccountCard kind="owner" />
       </div>
     </>
   );

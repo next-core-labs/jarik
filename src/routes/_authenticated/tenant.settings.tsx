@@ -8,6 +8,7 @@ import { userErrorMessage } from "@/lib/auth-errors";
 import { supabase } from "@/integrations/supabase/client";
 import { PageHeader } from "@/components/app-shell";
 import { AccountProfileCard } from "@/components/account-profile-card";
+import { DeleteAccountCard } from "@/components/delete-account-card";
 import { PasswordField } from "@/components/password-field";
 import { OfficeLinkRequest } from "@/components/office-link-request";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -84,6 +85,8 @@ function TenantSettings() {
         </Card>
 
         <OfficeLinkRequest kind="tenant" />
+
+        <DeleteAccountCard kind="tenant" />
       </div>
     </>
   );

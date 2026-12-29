@@ -50,7 +50,8 @@ export const Route = createFileRoute("/_authenticated/agreements")({
 type AgreementRequest = {
   id: string;
   owner_name: string | null;
-  owner_email: string;
+  /** Null once the owner has deleted their account; only ended agreements reach that state. */
+  owner_email: string | null;
   status: string;
   commission_type: string;
   commission_value: number;
@@ -457,7 +458,9 @@ function OfficeAgreements() {
                     className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-background p-4"
                   >
                     <div>
-                      <p className="font-medium">{a.owner_name || a.owner_email}</p>
+                      <p className="font-medium">
+                        {a.owner_name || a.owner_email || "مالك حذف حسابه"}
+                      </p>
                       <p className="mt-1 text-xs text-muted-foreground">
                         {a.units_count} وحدة
                         {a.status === "rejected"
