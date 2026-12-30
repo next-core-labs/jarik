@@ -1,7 +1,7 @@
 # Deploy: Supabase + Cloudflare
 
 The whole site — public marketplace and every dashboard (office, owner, tenant, `/hq`) — is one
-Cloudflare Worker on **jarak-ksa.com**, backed by the Supabase project **xjbhpdzjboexcynqtrsp**.
+Cloudflare Worker on **jarak-ksa.com**, backed by the Supabase project **awfcsljmwdzlckatzgtd**.
 Lovable is no longer involved.
 
 Do the steps in order. ✅ = done once; you never repeat it.
@@ -30,7 +30,7 @@ In Terminal, from the project folder:
 
 ```bash
 supabase login                                   # opens the browser once
-supabase link --project-ref xjbhpdzjboexcynqtrsp # asks for the database password
+supabase link --project-ref awfcsljmwdzlckatzgtd # asks for the database password
 npm run db:push                                  # creates every table, function, policy, bucket
 npm run db:types                                 # refreshes src/integrations/supabase/types.ts
 ```
@@ -50,9 +50,12 @@ and run `npm run db:push` again (it continues from where it stopped).
 **Authentication → Providers → Email**: keep "Confirm email" on. The site asks for a **6-digit code**
 (sign-up and password reset), so leave the OTP length at 6.
 
+These values are also in `supabase/config.toml` under `[remotes.production]`; `supabase config push`
+applies them. It does not touch the Send Email hook (A4).
+
 **Google sign-in** (optional): **Authentication → Providers → Google** → paste the Client ID and
 Secret from Google Cloud Console. In Google Cloud, the authorised redirect URI is
-`https://xjbhpdzjboexcynqtrsp.supabase.co/auth/v1/callback`. The "المتابعة عبر Google" button
+`https://awfcsljmwdzlckatzgtd.supabase.co/auth/v1/callback`. The "المتابعة عبر Google" button
 stays hidden until the build sets `VITE_GOOGLE_AUTH_ENABLED=true`. Set it only after the provider
 is enabled, because a disabled provider sends people to a raw error page.
 
@@ -128,7 +131,7 @@ Cloudflare → **Workers & Pages → jarak → Settings → Variables and Secret
 
 | Name                                                              | Value                                                                                                                  |
 | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `SUPABASE_URL`                                                    | `https://xjbhpdzjboexcynqtrsp.supabase.co`                                                                             |
+| `SUPABASE_URL`                                                    | `https://awfcsljmwdzlckatzgtd.supabase.co`                                                                             |
 | `SUPABASE_PUBLISHABLE_KEY`                                        | publishable key (A1)                                                                                                   |
 | `SUPABASE_SERVICE_ROLE_KEY`                                       | secret key (A1)                                                                                                        |
 | `APP_URL`                                                         | `https://jarak-ksa.com`                                                                                                |

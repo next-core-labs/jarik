@@ -4,7 +4,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18";
+    PostgrestVersion: "17.2";
   };
   public: {
     Tables: {
@@ -15,17 +15,18 @@ export type Database = {
           decided_at: string | null;
           id: string;
           kind: string;
-          payload: Json;
+          payload: NonNullable<Json>;
           requested_by: string | null;
           status: string;
         };
+        ComputedFields: never;
         Insert: {
           agreement_id: string;
           created_at?: string;
           decided_at?: string | null;
           id?: string;
           kind: string;
-          payload?: Json;
+          payload?: NonNullable<Json>;
           requested_by?: string | null;
           status?: string;
         };
@@ -35,7 +36,7 @@ export type Database = {
           decided_at?: string | null;
           id?: string;
           kind?: string;
-          payload?: Json;
+          payload?: NonNullable<Json>;
           requested_by?: string | null;
           status?: string;
         };
@@ -54,6 +55,7 @@ export type Database = {
           agreement_id: string;
           permission: string;
         };
+        ComputedFields: never;
         Insert: {
           agreement_id: string;
           permission: string;
@@ -77,6 +79,7 @@ export type Database = {
           agreement_id: string;
           unit_id: string;
         };
+        ComputedFields: never;
         Insert: {
           agreement_id: string;
           unit_id: string;
@@ -127,6 +130,7 @@ export type Database = {
           summary: Json | null;
           table_name: string;
         };
+        ComputedFields: never;
         Insert: {
           action: string;
           actor_id?: string | null;
@@ -204,6 +208,7 @@ export type Database = {
           rating: number;
           unit_id: string;
         };
+        ComputedFields: never;
         Insert: {
           author_user_id?: string | null;
           booking_id: string;
@@ -317,6 +322,7 @@ export type Database = {
           total_amount: number;
           unit_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           decided_at?: string | null;
@@ -427,6 +433,7 @@ export type Database = {
           title: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           body?: string | null;
           created_at?: string;
@@ -462,6 +469,7 @@ export type Database = {
           ran_at: string;
           rows_affected: number | null;
         };
+        ComputedFields: never;
         Insert: {
           id?: number;
           job_name: string;
@@ -495,6 +503,7 @@ export type Database = {
           updated_at: string;
           value: number;
         };
+        ComputedFields: never;
         Insert: {
           assigned_to?: string | null;
           city?: string | null;
@@ -595,6 +604,7 @@ export type Database = {
           status: string;
           units_count: number | null;
         };
+        ComputedFields: never;
         Insert: {
           city?: string | null;
           created_at?: string;
@@ -626,6 +636,7 @@ export type Database = {
           user_a: string;
           user_b: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
@@ -650,6 +661,7 @@ export type Database = {
           sender_id: string;
           sender_name: string | null;
         };
+        ComputedFields: never;
         Insert: {
           body: string;
           conversation_id: string;
@@ -691,6 +703,7 @@ export type Database = {
           snapshot_date: string;
           unit_type: string;
         };
+        ComputedFields: never;
         Insert: {
           avg_area?: number | null;
           avg_price: number;
@@ -731,6 +744,7 @@ export type Database = {
           unit_id: string | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           amount?: number;
           category?: string;
@@ -837,6 +851,7 @@ export type Database = {
           permissions: string[];
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           invited_by?: string | null;
@@ -861,6 +876,7 @@ export type Database = {
           permissions: string[];
           status: string;
         };
+        ComputedFields: never;
         Insert: {
           answered_at?: string | null;
           created_at?: string;
@@ -893,6 +909,7 @@ export type Database = {
           status: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           email: string;
@@ -965,6 +982,7 @@ export type Database = {
           last_number: number;
           year: number;
         };
+        ComputedFields: never;
         Insert: {
           last_number?: number;
           year: number;
@@ -997,6 +1015,7 @@ export type Database = {
           zatca_status: string;
           zatca_uuid: string | null;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           customer_name: string;
@@ -1122,6 +1141,7 @@ export type Database = {
           unit_id: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           annual_rent?: number;
           created_at?: string;
@@ -1206,6 +1226,7 @@ export type Database = {
           title: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           body: string;
           slug: string;
@@ -1230,6 +1251,7 @@ export type Database = {
           updated_at: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
@@ -1301,6 +1323,7 @@ export type Database = {
           org_id: string | null;
           unit_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           event_type: string;
@@ -1387,6 +1410,7 @@ export type Database = {
           unit_id: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           unit_id: string;
@@ -1442,6 +1466,7 @@ export type Database = {
           unit_id: string | null;
           unit_label: string | null;
         };
+        ComputedFields: never;
         Insert: {
           amount_halalas?: number;
           created_at?: string;
@@ -1569,6 +1594,7 @@ export type Database = {
           last_attempt_at: string;
           locked_until: string | null;
         };
+        ComputedFields: never;
         Insert: {
           email: string;
           failed_count?: number;
@@ -1608,6 +1634,7 @@ export type Database = {
           unit_id: string | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           approval_note?: string | null;
           approval_status?: string;
@@ -1751,6 +1778,7 @@ export type Database = {
           termination_requested_by: string | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           accepted_snapshot?: Json | null;
           commission_type?: string;
@@ -1845,6 +1873,7 @@ export type Database = {
           request_id: string;
           user_id: string | null;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           org_id: string;
@@ -1935,6 +1964,7 @@ export type Database = {
           unit_type: string | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           budget_max?: number | null;
           budget_min?: number | null;
@@ -1983,6 +2013,7 @@ export type Database = {
           reading_date: string;
           unit_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
@@ -2040,6 +2071,7 @@ export type Database = {
           title: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           body?: string | null;
           created_at?: string;
@@ -2127,6 +2159,7 @@ export type Database = {
           subject: string;
           to_email: string;
         };
+        ComputedFields: never;
         Insert: {
           attempts?: number;
           body: string;
@@ -2209,6 +2242,7 @@ export type Database = {
           reviewer_name: string | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           comment?: string | null;
           created_at?: string;
@@ -2281,6 +2315,7 @@ export type Database = {
           org_id: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           accepted_at?: string | null;
           created_at?: string;
@@ -2352,6 +2387,7 @@ export type Database = {
           role: string;
           status: string;
         };
+        ComputedFields: never;
         Insert: {
           answered_at?: string | null;
           answered_by?: string | null;
@@ -2432,6 +2468,7 @@ export type Database = {
           role: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           is_manager?: boolean;
@@ -2528,6 +2565,7 @@ export type Database = {
           whatsapp_locked: boolean;
           whatsapp_number: string | null;
         };
+        ComputedFields: never;
         Insert: {
           address?: string | null;
           bank_account_holder?: string | null;
@@ -2613,6 +2651,7 @@ export type Database = {
           updated_at: string;
           whatsapp: string | null;
         };
+        ComputedFields: never;
         Insert: {
           areas?: string | null;
           avatar_path?: string | null;
@@ -2692,6 +2731,7 @@ export type Database = {
           owner_id: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           auto_approve_limit?: number | null;
           owner_id: string;
@@ -2716,6 +2756,7 @@ export type Database = {
           status: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           decision: string;
@@ -2764,6 +2805,7 @@ export type Database = {
           unit_id: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           current_rent: number;
@@ -2880,6 +2922,7 @@ export type Database = {
           transfer_submitted_at: string | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           amount?: number;
           amount_paid?: number;
@@ -2937,6 +2980,7 @@ export type Database = {
           recipient_count: number;
           title: string;
         };
+        ComputedFields: never;
         Insert: {
           body: string;
           created_at?: string;
@@ -2966,6 +3010,7 @@ export type Database = {
           org_id: string;
           status: string;
         };
+        ComputedFields: never;
         Insert: {
           amount: number;
           collected_at?: string | null;
@@ -3043,6 +3088,7 @@ export type Database = {
           status: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           category: string;
           created_at?: string;
@@ -3074,6 +3120,7 @@ export type Database = {
           new_office_registration_enabled: boolean;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           announcement_banner?: string | null;
           id?: boolean;
@@ -3105,6 +3152,7 @@ export type Database = {
           updated_at: string;
           vip: boolean;
         };
+        ComputedFields: never;
         Insert: {
           account_type?: string | null;
           avatar_path?: string | null;
@@ -3152,6 +3200,7 @@ export type Database = {
           project_id: string;
           status: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           created_by?: string | null;
@@ -3266,6 +3315,7 @@ export type Database = {
           unit_type: string;
           units_count: number | null;
         };
+        ComputedFields: never;
         Insert: {
           area?: number | null;
           available_count?: number | null;
@@ -3325,6 +3375,7 @@ export type Database = {
           project_id: string;
           uploaded_by: string | null;
         };
+        ComputedFields: never;
         Insert: {
           caption?: string | null;
           created_at?: string;
@@ -3385,6 +3436,7 @@ export type Database = {
           updated_at: string;
           wafi_license_no: string | null;
         };
+        ComputedFields: never;
         Insert: {
           amenities?: string[];
           city?: string | null;
@@ -3502,6 +3554,7 @@ export type Database = {
           updated_at: string;
           year_built: number | null;
         };
+        ComputedFields: never;
         Insert: {
           address?: string | null;
           building_type?: string | null;
@@ -3607,6 +3660,7 @@ export type Database = {
           title: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           doc_number?: string | null;
@@ -3650,6 +3704,7 @@ export type Database = {
           user_id: string;
           window_start: string;
         };
+        ComputedFields: never;
         Insert: {
           action: string;
           count?: number;
@@ -3670,6 +3725,7 @@ export type Database = {
           created_at: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           code: string;
           created_at?: string;
@@ -3692,6 +3748,7 @@ export type Database = {
           referrer_id: string;
           status: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
@@ -3766,6 +3823,7 @@ export type Database = {
           tenant_id: string | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           decision: string;
@@ -3816,6 +3874,7 @@ export type Database = {
           updated_at: string;
           vendor: string | null;
         };
+        ComputedFields: never;
         Insert: {
           amount?: number;
           created_at?: string;
@@ -3877,6 +3936,7 @@ export type Database = {
           unit_type: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           furnished?: string;
@@ -3910,6 +3970,7 @@ export type Database = {
           path: string;
           visitor_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: never;
@@ -3934,6 +3995,7 @@ export type Database = {
           org_id: string | null;
           used_at: string | null;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           created_by?: string | null;
@@ -4017,6 +4079,7 @@ export type Database = {
           updated_at: string;
           user_id: string | null;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           email?: string | null;
@@ -4102,6 +4165,7 @@ export type Database = {
           updated_at: string;
           weekend_rate: number | null;
         };
+        ComputedFields: never;
         Insert: {
           checkin_time?: string;
           checkout_time?: string;
@@ -4165,6 +4229,7 @@ export type Database = {
           title: string;
           unit_id: string;
         };
+        ComputedFields: never;
         Insert: {
           body?: string | null;
           created_at?: string;
@@ -4217,6 +4282,7 @@ export type Database = {
           unit_id: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           body: string;
           created_at?: string;
@@ -4277,6 +4343,7 @@ export type Database = {
           unit_id: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           handled_by?: string | null;
@@ -4380,6 +4447,7 @@ export type Database = {
           updated_at: string;
           uploaded_by: string | null;
         };
+        ComputedFields: never;
         Insert: {
           caption?: string | null;
           created_at?: string;
@@ -4442,6 +4510,7 @@ export type Database = {
           unit_type: string | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           budget?: number | null;
           city?: string | null;
@@ -4560,7 +4629,7 @@ export type Database = {
           floor_no: string | null;
           furnished: boolean;
           furnishing: string;
-          furniture: Json;
+          furniture: NonNullable<Json>;
           furniture_notes: string | null;
           halls: number;
           id: string;
@@ -4589,6 +4658,7 @@ export type Database = {
           vacant_since: string | null;
           water_meter_no: string | null;
         };
+        ComputedFields: never;
         Insert: {
           ad_license_no?: string | null;
           amenities?: string[];
@@ -4606,7 +4676,7 @@ export type Database = {
           floor_no?: string | null;
           furnished?: boolean;
           furnishing?: string;
-          furniture?: Json;
+          furniture?: NonNullable<Json>;
           furniture_notes?: string | null;
           halls?: number;
           id?: string;
@@ -4652,7 +4722,7 @@ export type Database = {
           floor_no?: string | null;
           furnished?: boolean;
           furnishing?: string;
-          furniture?: Json;
+          furniture?: NonNullable<Json>;
           furniture_notes?: string | null;
           halls?: number;
           id?: string;
@@ -4746,6 +4816,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"];
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           id?: string;
           role: Database["public"]["Enums"]["app_role"];
@@ -4771,6 +4842,7 @@ export type Database = {
           updated_at: string;
           verify_token: string | null;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
@@ -4856,6 +4928,7 @@ export type Database = {
           sender_role: string | null;
           suggested_reply: string | null;
         };
+        ComputedFields: never;
         Insert: {
           action_taken?: string | null;
           body: string;
@@ -5000,6 +5073,7 @@ export type Database = {
           weekend_rate: number | null;
           whatsapp_number: string | null;
         };
+        ComputedFields: never;
         Relationships: [];
       };
       district_price_stats: {
@@ -5014,6 +5088,7 @@ export type Database = {
           min_price: number | null;
           unit_type: string | null;
         };
+        ComputedFields: never;
         Relationships: [];
       };
       market_requests_public: {
@@ -5030,6 +5105,7 @@ export type Database = {
           serious: boolean | null;
           unit_type: string | null;
         };
+        ComputedFields: never;
         Insert: {
           budget_max?: number | null;
           budget_min?: number | null;
@@ -5069,6 +5145,7 @@ export type Database = {
           office_code: string | null;
           office_phone: string | null;
         };
+        ComputedFields: never;
         Insert: {
           city?: string | null;
           company_name?: string | null;
@@ -5107,6 +5184,7 @@ export type Database = {
           ratings_count: number | null;
           whatsapp_number: string | null;
         };
+        ComputedFields: never;
         Insert: {
           avg_rating?: never;
           banner_path?: string | null;
@@ -5151,6 +5229,7 @@ export type Database = {
           property_types: string | null;
           whatsapp: string | null;
         };
+        ComputedFields: never;
         Relationships: [];
       };
       project_models_public: {
@@ -5169,6 +5248,7 @@ export type Database = {
           unit_type: string | null;
           units_count: number | null;
         };
+        ComputedFields: never;
         Insert: {
           area?: number | null;
           available_count?: number | null;
@@ -5224,6 +5304,7 @@ export type Database = {
           position: number | null;
           project_id: string | null;
         };
+        ComputedFields: never;
         Insert: {
           caption?: string | null;
           id?: string | null;
@@ -5287,6 +5368,7 @@ export type Database = {
           wafi_license_no: string | null;
           whatsapp_number: string | null;
         };
+        ComputedFields: never;
         Relationships: [];
       };
       unit_booked_dates_public: {
@@ -5295,6 +5377,7 @@ export type Database = {
           to_date: string | null;
           unit_id: string | null;
         };
+        ComputedFields: never;
         Insert: {
           from_date?: never;
           to_date?: never;
@@ -5335,6 +5418,7 @@ export type Database = {
           reviews_count: number | null;
           unit_id: string | null;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: "booking_reviews_unit_id_fkey";
@@ -5368,6 +5452,7 @@ export type Database = {
           rating: number | null;
           unit_id: string | null;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: "booking_reviews_unit_id_fkey";
@@ -5398,6 +5483,7 @@ export type Database = {
           position: number | null;
           unit_id: string | null;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: "unit_photos_unit_id_fkey";
@@ -5466,6 +5552,7 @@ export type Database = {
           unit_type: string | null;
           whatsapp_number: string | null;
         };
+        ComputedFields: never;
         Relationships: [];
       };
     };
@@ -5473,7 +5560,7 @@ export type Database = {
       accept_hq_invitation: { Args: { _id: string }; Returns: undefined };
       accept_invitation: { Args: { _id: string }; Returns: undefined };
       admin_list_offices: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           city: string;
           company_name: string;
@@ -5550,10 +5637,12 @@ export type Database = {
         Returns: string;
       };
       cron_secret_valid: { Args: { _secret: string }; Returns: boolean };
-      decay_vacant_unit_prices: { Args: never; Returns: number };
+      decay_vacant_unit_prices: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
+      };
       decline_hq_invitation: { Args: { _id: string }; Returns: undefined };
       decline_invitation: { Args: { _id: string }; Returns: undefined };
-      delete_account: { Args: { _user: string }; Returns: Json };
       deed_number_in_use: {
         Args: {
           _deed: string;
@@ -5563,6 +5652,7 @@ export type Database = {
         };
         Returns: string;
       };
+      delete_account: { Args: { _user: string }; Returns: Json };
       effective_maintenance_cap: {
         Args: { _org_id: string; _unit_id: string };
         Returns: number;
@@ -5574,7 +5664,10 @@ export type Database = {
           unit_id: string;
         }[];
       };
-      end_lapsed_management_agreements: { Args: never; Returns: number };
+      end_lapsed_management_agreements: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
+      };
       end_lease: {
         Args: {
           _lease_id: string;
@@ -5584,7 +5677,10 @@ export type Database = {
         };
         Returns: undefined;
       };
-      expire_paid_market_listings: { Args: never; Returns: number };
+      expire_paid_market_listings: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
+      };
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"];
@@ -5593,7 +5689,7 @@ export type Database = {
         Returns: boolean;
       };
       hq_admin_invitations: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           created_at: string;
           email: string;
@@ -5602,7 +5698,7 @@ export type Database = {
         }[];
       };
       hq_list_offices: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           city: string;
           company_name: string;
@@ -5621,7 +5717,7 @@ export type Database = {
         }[];
       };
       hq_office_activation: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           blocker: string;
           city: string;
@@ -5647,7 +5743,7 @@ export type Database = {
         }[];
       };
       hq_photo_requests: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           city: string;
           created_at: string;
@@ -5699,8 +5795,8 @@ export type Database = {
         Args: { _email: string; _permissions: string[] };
         Returns: string;
       };
-      is_hq_offices_me: { Args: never; Returns: boolean };
-      is_office_manager: { Args: never; Returns: boolean };
+      is_hq_offices_me: { Args: Record<PropertyKey, never>; Returns: boolean };
+      is_office_manager: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_staff: { Args: { _user_id: string }; Returns: boolean };
       lease_bank_details: {
         Args: { _lease_id: string };
@@ -5713,7 +5809,7 @@ export type Database = {
         }[];
       };
       list_hq_admins: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           created_at: string;
           email: string;
@@ -5743,7 +5839,7 @@ export type Database = {
         Returns: undefined;
       };
       market_stats: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           avg_rent: number;
           district: string;
@@ -5752,14 +5848,14 @@ export type Database = {
         }[];
       };
       my_agreement_offices: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           company_name: string;
           org_id: string;
         }[];
       };
       my_bookings: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           city: string;
           cover_path: string;
@@ -5787,7 +5883,7 @@ export type Database = {
         }[];
       };
       my_direct_conversations: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           id: string;
           last_message: string;
@@ -5797,7 +5893,7 @@ export type Database = {
         }[];
       };
       my_hq_invitations: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           created_at: string;
           id: string;
@@ -5805,7 +5901,7 @@ export type Database = {
         }[];
       };
       my_invitations: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           id: string;
           is_manager: boolean;
@@ -5816,7 +5912,7 @@ export type Database = {
         }[];
       };
       my_link_requests: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           created_at: string;
           id: string;
@@ -5827,7 +5923,7 @@ export type Database = {
         }[];
       };
       my_linked_offices: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           address: string;
           city: string;
@@ -5839,13 +5935,13 @@ export type Database = {
           office_phone: string;
         }[];
       };
-      my_org: { Args: never; Returns: string };
-      my_org_id: { Args: never; Returns: string };
-      my_org_ids: { Args: never; Returns: string[] };
-      my_reference_code: { Args: never; Returns: string };
-      my_referral_code: { Args: never; Returns: string };
+      my_org: { Args: Record<PropertyKey, never>; Returns: string };
+      my_org_id: { Args: Record<PropertyKey, never>; Returns: string };
+      my_org_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
+      my_reference_code: { Args: Record<PropertyKey, never>; Returns: string };
+      my_referral_code: { Args: Record<PropertyKey, never>; Returns: string };
       next_invoice_number: { Args: { _year: number }; Returns: string };
-      notify_cold_offices: { Args: never; Returns: number };
+      notify_cold_offices: { Args: Record<PropertyKey, never>; Returns: number };
       notify_expiring_leases: { Args: { _days?: number }; Returns: number };
       notify_lease_tenant: {
         Args: {
@@ -5856,8 +5952,14 @@ export type Database = {
         };
         Returns: undefined;
       };
-      notify_overdue_lease_decisions: { Args: never; Returns: number };
-      notify_saved_search_matches: { Args: never; Returns: number };
+      notify_overdue_lease_decisions: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
+      };
+      notify_saved_search_matches: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
+      };
       notify_unit: {
         Args: { _body: string; _kind: string; _title: string; _unit_id: string };
         Returns: undefined;
@@ -5875,7 +5977,7 @@ export type Database = {
         Returns: undefined;
       };
       office_agreement_requests: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           commission_type: string;
           commission_value: number;
@@ -5906,9 +6008,12 @@ export type Database = {
         Args: { _accept: boolean; _id: string };
         Returns: undefined;
       };
-      office_finance_summary: { Args: never; Returns: Json };
+      office_finance_summary: {
+        Args: Record<PropertyKey, never>;
+        Returns: Json;
+      };
       office_invitations: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           created_at: string;
           email: string;
@@ -5927,7 +6032,7 @@ export type Database = {
         Returns: undefined;
       };
       office_link_requests: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           created_at: string;
           email: string;
@@ -5968,7 +6073,7 @@ export type Database = {
         }[];
       };
       office_people: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           email: string;
           full_name: string;
@@ -6031,7 +6136,7 @@ export type Database = {
         Returns: undefined;
       };
       owner_cashflow_forecast: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           due: number;
           month: string;
@@ -6043,7 +6148,7 @@ export type Database = {
         Returns: undefined;
       };
       owner_expenses_12m: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           amount: number;
           category: string;
@@ -6054,9 +6159,9 @@ export type Database = {
           unit_number: string;
         }[];
       };
-      owner_finance_summary: { Args: never; Returns: Json };
+      owner_finance_summary: { Args: Record<PropertyKey, never>; Returns: Json };
       owner_listing_stats: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           contacts: number;
           unit_id: string;
@@ -6064,7 +6169,7 @@ export type Database = {
         }[];
       };
       owner_offices: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           address: string;
           city: string;
@@ -6078,7 +6183,7 @@ export type Database = {
         }[];
       };
       owner_pending_approvals: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           cost: number;
           created_at: string;
@@ -6091,7 +6196,7 @@ export type Database = {
         }[];
       };
       owner_property_locations: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           lat: number;
           lng: number;
@@ -6099,7 +6204,7 @@ export type Database = {
         }[];
       };
       owner_property_returns: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           annual_rent: number;
           collected_12m: number;
@@ -6112,7 +6217,7 @@ export type Database = {
         }[];
       };
       owner_property_roi: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           collected: number;
           expenses: number;
@@ -6124,7 +6229,7 @@ export type Database = {
         }[];
       };
       owner_renewals: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           lease_id: string;
           owner_decided_at: string;
@@ -6150,7 +6255,7 @@ export type Database = {
         Returns: string;
       };
       owner_units: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           annual_rent: number;
           city: string;
@@ -6167,7 +6272,7 @@ export type Database = {
         }[];
       };
       owner_vacancies: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           market_listed: boolean;
           peer_avg_rent: number;
@@ -6281,7 +6386,10 @@ export type Database = {
         Args: { _notes?: string; _unit_id: string };
         Returns: string;
       };
-      review_serious_request_guarantees: { Args: never; Returns: number };
+      review_serious_request_guarantees: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
+      };
       revoke_hq_invitation: { Args: { _id: string }; Returns: undefined };
       revoke_listing_payment: {
         Args: { _payment_id: string; _status: string };
@@ -6300,7 +6408,7 @@ export type Database = {
         Returns: string;
       };
       site_visit_stats: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           total_visits: number;
           unique_visitors: number;
@@ -6308,8 +6416,14 @@ export type Database = {
           visits_30d: number;
         }[];
       };
-      smart_payment_reminders: { Args: never; Returns: number };
-      snapshot_district_prices: { Args: never; Returns: number };
+      smart_payment_reminders: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
+      };
+      snapshot_district_prices: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
+      };
       staff_resolve_rent_request: {
         Args: { _reply?: string; _request_id: string; _status: string };
         Returns: undefined;
@@ -6329,7 +6443,7 @@ export type Database = {
         Returns: undefined;
       };
       technician_job_contacts: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           request_id: string;
           tenant_name: string;

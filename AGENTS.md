@@ -1,5 +1,5 @@
 Hosting: Cloudflare Workers (`npm run deploy`, config in `wrangler.jsonc`). Database/auth/storage:
-Supabase project `xjbhpdzjboexcynqtrsp`; schema changes go in `supabase/migrations` and are applied
+Supabase project `awfcsljmwdzlckatzgtd`; schema changes go in `supabase/migrations` and are applied
 with `npm run db:push`, then `npm run db:types`. Setup and secrets: `DEPLOY.md`.
 
 - Keep `/hq` as the platform team's separate workspace: authorize the super-admin or a delegated `hq_admins` permission in the authenticated route gate, and show only platform navigation there; office admin status alone never grants access.
