@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
@@ -7,9 +7,12 @@ import { toast } from "sonner";
 import { userErrorMessage } from "@/lib/auth-errors";
 
 import { askAssistant } from "@/lib/assistant.functions";
+import { AiConsentText } from "@/components/ai-consent";
+import { useAiConsent } from "@/lib/use-ai-consent";
 import { PageHeader } from "@/components/app-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
@@ -40,6 +43,64 @@ const modeHints: Record<Mode, string> = {
 };
 
 function Assistant() {
+  const consent = useAiConsent();
+
+  return (
+    <>
+      <PageHeader
+        title="المساعد الذكي"
+        subtitle="يحلّل الوضع التشغيلي، يكتب إعلانات الوحدات، ويفهم رسائل المستأجرين."
+      />
+      {consent.isPending ? (
+        <Skeleton className="h-64" />
+      ) : consent.granted ? (
+        <>
+          <Chat />
+          <p className="mt-3 text-xs text-muted-foreground">
+            ما تكتبه هنا يُرسل إلى <bdi>Google Gemini</bdi> بموافقتك.{" "}
+            <button
+              type="button"
+              disabled={consent.save.isPending}
+              onClick={() => consent.save.mutate(false)}
+              className="font-medium text-foreground underline underline-offset-4"
+            >
+              سحب الموافقة
+            </button>
+          </p>
+        </>
+      ) : (
+        <ConsentGate consent={consent} />
+      )}
+    </>
+  );
+}
+
+/** Stands in for the assistant until the person agrees to what leaves Jarak. */
+function ConsentGate({ consent }: { consent: ReturnType<typeof useAiConsent> }) {
+  return (
+    <Card className="max-w-xl shadow-deed">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2 text-base">
+          <Sparkles className="size-4 text-brass" />
+          قبل استخدام المساعد الذكي
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-5">
+        <AiConsentText />
+        <div className="flex flex-wrap gap-2">
+          <Button disabled={consent.save.isPending} onClick={() => consent.save.mutate(true)}>
+            {consent.save.isPending ? "جارٍ الحفظ…" : "أوافق"}
+          </Button>
+          <Button variant="outline" asChild>
+            <Link to="/dashboard">لا أوافق</Link>
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function Chat() {
   const [mode, setMode] = useState<Mode>("assistant");
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Msg[]>([]);
@@ -66,11 +127,6 @@ function Assistant() {
 
   return (
     <>
-      <PageHeader
-        title="المساعد الذكي"
-        subtitle="يحلّل الوضع التشغيلي، يكتب إعلانات الوحدات، ويفهم رسائل المستأجرين."
-      />
-
       <Tabs
         value={mode}
         onValueChange={(v) => {

@@ -37,6 +37,8 @@
 	<string>نستخدم موقعك لعرض العقارات والمكاتب القريبة منك.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>لتصوير المستندات وطلبات الصيانة وصور العقار.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>لتسجيل وصف صوتي لطلب الصيانة.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>لإرفاق صور العقار والمستندات وطلبات الصيانة.</string>
 	<key>LSRequiresIPhoneOS</key>

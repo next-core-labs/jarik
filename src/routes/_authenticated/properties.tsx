@@ -65,6 +65,8 @@ import { BulkUnitsDialog } from "@/components/bulk-units-dialog";
 import { buildingSpecsLine, UnitFurnishingLine } from "@/components/unit-specs-summary";
 import { sar, shortDate, unitStatusLabel } from "@/lib/format";
 import { listClientAccounts } from "@/lib/admin-users.functions";
+import { AiConsentDialog } from "@/components/ai-consent";
+import { useAiConsent } from "@/lib/use-ai-consent";
 import { generateAdText } from "@/lib/pricing.functions";
 import { confirmListingPayment, startFeaturePayment } from "@/lib/listing-payments.functions";
 import {
@@ -206,6 +208,8 @@ function Properties() {
 
   const [ad, setAd] = useState<{ unitId: string; label: string } | null>(null);
   const fetchAd = useServerFn(generateAdText);
+  const aiConsent = useAiConsent();
+  const [adConsent, setAdConsent] = useState<{ unitId: string; label: string } | null>(null);
   const adMut = useMutation({
     mutationFn: async (unitId: string) => {
       const res = await fetchAd({ data: { unitId } });
@@ -213,6 +217,10 @@ function Properties() {
     },
     onError: (e: Error) => toast.error(userErrorMessage(e, "تعذّر توليد الإعلان")),
   });
+  const writeAd = (next: { unitId: string; label: string }) => {
+    setAd(next);
+    adMut.mutate(next.unitId);
+  };
 
   // Publishing on the website is free for offices: the database (guard_market_publish) records
   // the publication under this office when its staff switch the unit on.
@@ -655,11 +663,12 @@ function Properties() {
                                     variant="outline"
                                     className="w-full"
                                     onClick={() => {
-                                      setAd({
+                                      const next = {
                                         unitId: u.id,
                                         label: `${u.unit_type} رقم ${u.unit_number}`,
-                                      });
-                                      adMut.mutate(u.id);
+                                      };
+                                      if (aiConsent.granted) writeAd(next);
+                                      else setAdConsent(next);
                                     }}
                                   >
                                     <Megaphone className="size-4" />
@@ -808,6 +817,16 @@ function Properties() {
           {...(dialog.locks ? { locks: dialog.locks } : {})}
         />
       ) : null}
+
+      <AiConsentDialog
+        open={adConsent !== null}
+        onOpenChange={(open) => (open ? undefined : setAdConsent(null))}
+        consent={aiConsent}
+        acceptLabel="أوافق واكتب الإعلان"
+        declineLabel="إعلان بلا ذكاء اصطناعي"
+        onAccept={() => adConsent && writeAd(adConsent)}
+        onDecline={() => adConsent && writeAd(adConsent)}
+      />
 
       {ad ? (
         <Dialog open onOpenChange={(v) => !v && setAd(null)}>

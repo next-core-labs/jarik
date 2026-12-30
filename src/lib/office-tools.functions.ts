@@ -6,6 +6,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
 import { classifyMaintenancePriority } from "@/lib/maintenance-triage";
 import { getMyOrgId, requireStaff, type ServerCtx } from "@/lib/server-context";
+import { hasAiConsent } from "@/lib/ai-consent";
 import { aiChatUrl, aiKey, aiModel } from "@/lib/ai.server";
 import { addDays, todayRiyadh } from "@/lib/dates";
 
@@ -668,7 +669,8 @@ export const submitQuickMaintenance = createServerFn({ method: "POST" })
     const { orgOf } = await import("@/lib/org.server");
     // The office of the tenant's record: the request is filed there, and only its staff hear about it.
     const orgId = await orgOf(supabaseAdmin, "tenants", tenant.id);
-    if (data.audioPath) {
+    // Without consent the office still gets the recording itself, just not a transcript.
+    if (data.audioPath && (await hasAiConsent(ctx))) {
       transcript = await transcribeInto(ctx.supabase, data.audioPath, (t) => {
         description = description ? `${description}\n— وصف صوتي: ${t}` : t;
       });

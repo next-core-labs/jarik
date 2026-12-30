@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { enforceRateLimit } from "@/lib/rate-limit";
 import { requireStaff, type ServerCtx } from "@/lib/server-context";
+import { AI_CONSENT_REQUIRED, hasAiConsent } from "@/lib/ai-consent";
 import { aiChatUrl, aiKey, aiModel } from "@/lib/ai.server";
 
 const chatInput = z.object({
@@ -22,13 +23,17 @@ const systemPrompts: Record<string, string> = {
     "أنت الطبقة الذكية لمساعد واتساب في نظام إدارة أملاك. حلّل رسالة المستأجر بالعامية أو الفصحى، وحدد النية (استفسار رصيد، تأكيد سداد، إبلاغ عطل، تجديد عقد، أخرى)، ثم أعد: 1) النية، 2) الإجراء المقترح داخل النظام، 3) نص الرد المناسب للمستأجر بالعربية. اجعل الإجابة قصيرة ومنظمة.",
 };
 
-/** Calls the shared AI key: office staff only, and limited per user (30 requests / 10 minutes). */
+/**
+ * Calls the shared AI key: office staff who consented only, limited per user (30 requests / 10
+ * minutes).
+ */
 export const askAssistant = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((data: unknown) => chatInput.parse(data))
   .handler(async ({ data, context }) => {
     const ctx = context as unknown as ServerCtx;
     await requireStaff(ctx);
+    if (!(await hasAiConsent(ctx))) throw new Error(AI_CONSENT_REQUIRED);
     await enforceRateLimit(ctx, "assistant", 30, 600);
 
     const apiKey = aiKey();
