@@ -3138,6 +3138,7 @@ export type Database = {
       profiles: {
         Row: {
           account_type: string | null;
+          ai_consent_at: string | null;
           avatar_path: string | null;
           created_at: string;
           fal_license_no: string | null;
@@ -3155,6 +3156,7 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           account_type?: string | null;
+          ai_consent_at?: string | null;
           avatar_path?: string | null;
           created_at?: string;
           fal_license_no?: string | null;
@@ -3171,6 +3173,7 @@ export type Database = {
         };
         Update: {
           account_type?: string | null;
+          ai_consent_at?: string | null;
           avatar_path?: string | null;
           created_at?: string;
           fal_license_no?: string | null;

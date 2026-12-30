@@ -4,6 +4,8 @@ import { ImagePlus, Mic, Send, Square, Trash2, Zap } from "lucide-react";
 import { toast } from "sonner";
 import { userErrorMessage } from "@/lib/auth-errors";
 
+import { AiConsentDialog } from "@/components/ai-consent";
+import { useAiConsent } from "@/lib/use-ai-consent";
 import { supabase } from "@/integrations/supabase/client";
 import { submitQuickMaintenance } from "@/lib/office-tools.functions";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,13 +14,17 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 
-/** طلب صيانة سريع: عنوان + صورة من الجوال + وصف صوتي يتحوّل نصًا بالذكاء الاصطناعي. */
+/** طلب صيانة سريع: عنوان + صورة من الجوال + وصف صوتي يتحوّل نصًا بالذكاء الاصطناعي بعد الموافقة. */
 export function QuickMaintenance() {
   const [title, setTitle] = useState("");
   const [desc, setDesc] = useState("");
   const [photo, setPhoto] = useState<File | null>(null);
   const [audio, setAudio] = useState<Blob | null>(null);
   const [recording, setRecording] = useState(false);
+  const consent = useAiConsent();
+  const [askConsent, setAskConsent] = useState(false);
+  // Declining is remembered until the page is left, so re-recording does not ask again.
+  const [declined, setDeclined] = useState(false);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const chunksRef = useRef<Blob[]>([]);
@@ -179,7 +185,15 @@ export function QuickMaintenance() {
               إيقاف التسجيل
             </Button>
           ) : (
-            <Button type="button" size="sm" variant="outline" onClick={startRecording}>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => {
+                if (consent.granted || declined) void startRecording();
+                else setAskConsent(true);
+              }}
+            >
               <Mic className="size-4" />
               {audio ? "أعد التسجيل" : "سجّل وصفًا صوتيًا"}
             </Button>
@@ -210,8 +224,34 @@ export function QuickMaintenance() {
           </p>
         ) : null}
         <p className="text-xs text-muted-foreground">
-          الوصف الصوتي يتحوّل نصًا تلقائيًا بالذكاء الاصطناعي ويصل للمكتب مع صورة الطلب.
+          {consent.granted ? (
+            <>
+              وصفك الصوتي يصل للمكتب ومعه نصه، ويحوّله إلى نص <bdi>Google Gemini</bdi> بموافقتك.{" "}
+              <button
+                type="button"
+                disabled={consent.save.isPending}
+                onClick={() => consent.save.mutate(false)}
+                className="font-medium text-foreground underline underline-offset-4"
+              >
+                سحب الموافقة
+              </button>
+            </>
+          ) : (
+            "وصفك الصوتي يصل للمكتب تسجيلًا كما هو، ولا يتحوّل إلى نص إلا بموافقتك."
+          )}
         </p>
+        <AiConsentDialog
+          open={askConsent}
+          onOpenChange={setAskConsent}
+          consent={consent}
+          acceptLabel="أوافق وأسجّل"
+          declineLabel="أسجّل بلا نص"
+          onAccept={() => void startRecording()}
+          onDecline={() => {
+            setDeclined(true);
+            void startRecording();
+          }}
+        />
       </CardContent>
     </Card>
   );

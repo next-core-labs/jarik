@@ -2,6 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { hasAiConsent } from "@/lib/ai-consent";
+import type { ServerCtx } from "@/lib/server-context";
 import { generateAdAi, suggestRentAi } from "./pricing.server";
 
 export const suggestRent = createServerFn({ method: "POST" })
@@ -60,21 +62,26 @@ export const generateAdText = createServerFn({ method: "POST" })
         ).data
       : null;
 
-    return generateAdAi({
-      unitNumber: unit.unit_number,
-      unitName: unit.unit_name,
-      unitType: unit.unit_type,
-      district: unit.district,
-      street: unit.street,
-      floorNo: unit.floor_no,
-      rooms: unit.rooms,
-      halls: unit.halls,
-      bathrooms: unit.bathrooms,
-      area: unit.area,
-      annualRent: Number(unit.annual_rent ?? 0),
-      furnished: Boolean(unit.furnished),
-      officeName: org?.company_name ?? unit.properties?.name ?? null,
-      officePhone: org?.office_phone ?? null,
-      city: unit.properties?.city ?? null,
-    });
+    // The ad carries the office's name and phone: without consent it is written from the template.
+    const useAi = await hasAiConsent(context as unknown as ServerCtx);
+    return generateAdAi(
+      {
+        unitNumber: unit.unit_number,
+        unitName: unit.unit_name,
+        unitType: unit.unit_type,
+        district: unit.district,
+        street: unit.street,
+        floorNo: unit.floor_no,
+        rooms: unit.rooms,
+        halls: unit.halls,
+        bathrooms: unit.bathrooms,
+        area: unit.area,
+        annualRent: Number(unit.annual_rent ?? 0),
+        furnished: Boolean(unit.furnished),
+        officeName: org?.company_name ?? unit.properties?.name ?? null,
+        officePhone: org?.office_phone ?? null,
+        city: unit.properties?.city ?? null,
+      },
+      { useAi },
+    );
   });

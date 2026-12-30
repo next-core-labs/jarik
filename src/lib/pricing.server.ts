@@ -96,29 +96,34 @@ export async function suggestRentAi(input: {
   };
 }
 
-export async function generateAdAi(input: {
-  unitNumber: string;
-  unitName: string | null;
-  unitType: string;
-  district: string | null;
-  street: string | null;
-  floorNo: string | null;
-  rooms: number | null;
-  halls: number | null;
-  bathrooms: number | null;
-  area: number | null;
-  annualRent: number;
-  furnished: boolean;
-  officeName: string | null;
-  officePhone: string | null;
-  city: string | null;
-}): Promise<{ text: string; source: "ai" | "template" }> {
-  const raw = await gatewayJson(
-    `أنت كاتب إعلانات عقارية سعودية محترف. اكتب إعلانًا جاهزًا للنشر في واتساب لوحدة شاغرة.
+export async function generateAdAi(
+  input: {
+    unitNumber: string;
+    unitName: string | null;
+    unitType: string;
+    district: string | null;
+    street: string | null;
+    floorNo: string | null;
+    rooms: number | null;
+    halls: number | null;
+    bathrooms: number | null;
+    area: number | null;
+    annualRent: number;
+    furnished: boolean;
+    officeName: string | null;
+    officePhone: string | null;
+    city: string | null;
+  },
+  { useAi = true }: { useAi?: boolean } = {},
+): Promise<{ text: string; source: "ai" | "template" }> {
+  const raw = !useAi
+    ? null
+    : await gatewayJson(
+        `أنت كاتب إعلانات عقارية سعودية محترف. اكتب إعلانًا جاهزًا للنشر في واتساب لوحدة شاغرة.
 أعد JSON فقط بدون أي نص إضافي:
 {"text": "نص الإعلان بالعربية، 3-5 أسطر، مع رموز تعبيرية مناسبة، يذكر أهم المواصفات والسعر وطريقة التواصل"}`,
-    JSON.stringify(input),
-  );
+        JSON.stringify(input),
+      );
 
   if (raw) {
     try {
