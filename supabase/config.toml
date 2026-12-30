@@ -4,7 +4,7 @@
 # Local ports are shifted to 553xx so this stack can run next to another local Supabase project
 # that uses the 543xx defaults. They only affect `supabase start`, never the hosted project.
 # working directory name when running `supabase init`.
-project_id = "xjbhpdzjboexcynqtrsp"
+project_id = "awfcsljmwdzlckatzgtd"
 
 [api]
 enabled = true
@@ -413,3 +413,26 @@ enabled = true
 # declarative_schema_path = "./schemas"
 # JSON string passed through to pg-delta SQL formatting.
 # format_options = "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":80,\"commaStyle\":\"trailing\"}"
+
+# The hosted project's sign-in settings: `supabase config push` applies these on top of the local
+# values above. The Send Email hook is left out on purpose (its secret must not be in git, and an
+# env() reference here breaks every other CLI command): it is set in the dashboard, DEPLOY.md A4.
+[remotes.production]
+project_id = "awfcsljmwdzlckatzgtd"
+
+[remotes.production.auth]
+site_url = "https://jarak-ksa.com"
+additional_redirect_urls = [
+  "https://jarak-ksa.com/**",
+  "https://www.jarak-ksa.com/**",
+  "http://localhost:8080/**",
+  "com.jarakksa.app://auth-callback",
+]
+
+[remotes.production.auth.email]
+enable_confirmations = true
+otp_length = 6
+max_frequency = "60s"
+
+[remotes.production.storage.vector]
+enabled = false
